@@ -57,7 +57,7 @@ No global/project/Plugin/Skill hooks or global instruction edits are part of thi
 1. A GIL project is not finished in chat. When continuing that project, follow the last receipt's next call **or wait**.
    Do not close a step before its completion condition is met. If no receipt exists yet, read
    `gil_context` once (existing project) or call `gil_start` once (new project).
-2. After `gil_start`: call the `show_gil_monitor(scope_id)` the receipt names, then
+2. In an explicitly headless session, follow the recorded next action or wait. On desktop after `gil_start`: call the `show_gil_monitor(scope_id)` the receipt names, then
    `gil_open(kind: question)` with `objective`, `next_action`, `done_when` in its `contract` string.
 3. A Question is answered by the user, not by you. Ask and wait. Close it only with the user's actual reply;
    never paste the original request as the answer. Synthesis needs explicit approval;
@@ -111,7 +111,30 @@ GIL's own record/approval writes and explicitly authorized recovery use their ex
 and contracts; never edit `.gil` by hand. These are agent instructions, not an OS write lock.
 The current dirty gate detects changes at GIL boundaries; it does not intercept other tools.
 
-1. **Start and show.** Start a new project once. A successful `gil_start` receipt carries the exact
+**Before closing, reconcile the world with what you know.** Inspect the available GIL world status
+and changed paths, then compare the actual differences with the work you can explain from your
+current session context. A path list alone does not explain its contents or author. A change you
+cannot explain is an unknown-origin change, including your own forgotten edit; do not assume the
+user made it. Pause closing, summarize the differences and their effects, and ask the user about
+origin and intent. Never silently accept, discard or restore such changes.
+Within Verify, the agreed general workflow requires explicit Monitor acceptance or restoration
+before closing. That general Monitor approval path is not yet connected in the current product:
+report the limitation and keep closing paused; do not invent a button/tool, substitute a chat reply
+for Monitor approval, or reuse failure-recovery approval for this purpose.
+Outside Verify, ask whether the change is needed, preserve needed contents and intent before any
+restoration, and follow only the recovery path supported by the current product. Confirm the world
+matches its baseline before closing the same node; perform the needed change in the next Cycle's
+Verify. Do not jump to Verify with unresolved changes or use approval to grant writes to another
+Step. Do not invent a preservation store or overwrite existing files; if safe preservation or recovery
+is unavailable, explain the limitation and pause.
+For `.gilignore`, use the existing explicit tracking-policy approval contract when available; a disk
+edit is a proposal, not activation. Policy history belongs to the forward-moving Journey even though
+the file is visible in the filesystem. Never roll it back with the world or add duplicate general-file
+approval. Its new policy engine is not yet connected to product capture/restore; do not claim it is.
+World records and the agent's recorded actions and learning must correspond in one version.
+This does not require author tracking, write hooks or a new Snapshot for every node.
+
+1. **Start and show (desktop display mode).** Start a new project once. A successful `gil_start` receipt carries the exact
    next call, `show_gil_monitor({"scope_id": …})`, in its opening guidance and its final text block:
    `structuredContent.next_call` carries the same name and arguments for structured-only Hosts;
    that single call is the next call on every Host (Codex, Claude Desktop's Claude Code tab, Plugin or
@@ -127,8 +150,56 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
    recorded Interview via `gil_open`. A display failure alone does not block Project work. The App
    requests fullscreen by itself (at connect, again when the Monitor renders, bounded retries, then
    the user's first click); never call `show_gil_monitor` again to force fullscreen. A successful
-   tool response does not prove that a screen is visible. In a new session, read `gil_context` once;
-   its first bracketed block (`[Call now]` in English, `[지금 바로 할 호출]` in Korean) is the next call. Resume there instead of starting again.
+   tool response does not prove that a screen is visible. In a new session, read `gil_context` once
+   and find the next-call heading in the reply's language (`[Call now]` in English, `[지금 바로 할 호출]`
+   in Korean); the action under that heading is the next call, even when a resume summary such as
+   `[Resume from saved records]` comes before it. Resume there instead of starting again.
+   **Start kind (only when the connected `gil_start` schema has a `start_kind` input with both
+   `tracked_scope` and `image_reports`).** The two are separate kinds of new project and a project is
+   never converted from one to the other. Before starting in a folder with no `.gil`, tell the user
+   both options with their limits as the tool description states them, and pass the user's own choice
+   as `start_kind`; never choose for the user. `tracked_scope` begins the start preparation below;
+   `image_reports` creates the project at once and its receipt names the `show_gil_monitor` call. If
+   `gil_start` answers `code: start_kind_required`, nothing was created: ask the user and call it once
+   more with their choice. Any other `start_kind` refusal changed nothing: report its words, read
+   `gil_context` or `gil_start_status` as it says, and do not try the other kind, edit `.gil` or
+   delete records to make the start pass. An existing project or preparation keeps its own kind.
+   **Start preparation (only when `gil_start` answers `phase: preparing`; development tracking-policy
+   builds).** No Chain, Cycle or Snapshot exists yet and no project file is archived. Explain, grouped by
+   folder, what will be tracked and excluded and the archive/restore impact; keep general and
+   secret-candidate recommendations preselected and project-specific ones unselected unless the user
+   chooses them (`.gitignore` is reference only). Call `gil_start_prepare` with the exact `.gilignore`
+   text, then `show_gil_monitor(scope_id)`, and wait for the user's button in the Monitor. Chat consent,
+   editing `.gilignore` or your own input is never approval; without a Monitor the start stays waiting.
+   Do not create project files while preparing. A nested `.gilignore` holds the start: explain it and
+   tidy it only with the user's consent. After a lost reply, restart or reconnect read `gil_start_status`
+   once; if it says `approved` but not started, ask the user to press the Monitor's retry button — no model
+   tool applies a start. A detected condition change (`scope_changed`, `condition_changed`, `policy_file_changed`) needs a new
+   proposal and approval; an unstable observation or a storage failure keeps the approval for a Monitor retry. On `combine_required` tell the user once that you will combine the approved rules and
+   the file now on disk (do not ask whether you may), write the combined text keeping the engine's
+   last-matching-rule order and send it with `combine_with_revision`; it needs its own Monitor approval.
+   Cancel only on the user's explicit request (`gil_start_cancel`); a closed app is not a cancel, and a
+   canceled preparation restarts only when the user explicitly asks. In such a project `gil_restore`
+   and revisits are refused until latest-policy restore exists; never work around them.
+   **Scope change (development tracking-policy builds; a started format-10 project).** Changing what is
+   tracked is reviewed in an Interview: discuss the reason, what becomes newly tracked or excluded and
+   the archive/restore impact, and write no project files. After that Interview is closed, call
+   `gil_scope_propose` with the exact new `.gilignore` text, then `show_gil_monitor(scope_id)`, and wait
+   for the user's decision in the Monitor. Approval applies the new policy the moment it is saved; the
+   policy-file sync and the baseline archive are separate results. Never describe a failed archive as
+   an unapplied policy, or a saved approval as an archived world. `gil_scope_status` reports three
+   distinct values: the applied policy, the last confirmed world with the policy that confirmed it, and
+   whether an event waits for its baseline archive. While it waits (baseline archive needed — next
+   Experiment on hold) an Experiment is refused and an ordinary Interview may be opened, carried through
+   and closed on its own decision. Do not approve a Chain-closing Synthesis (`chain_verdict` with
+   `approved: yes`) before the baseline is confirmed; Core refuses it. The archive retry, the archive
+   halt and its release are the user's Monitor buttons: no model tool performs them, and you never retry
+   after a reconnect, a restart or by repeating a request. While a halt marker is present every open and
+   close is refused: read the status, tell the user and wait. A release only removes the marker; wait
+   for the user's explicit next instruction. Unconfirmed changes on continuously tracked paths block an
+   approval even when the proposal would exclude those paths. On `held_three_way` or `base_undecided`
+   show the user the exact difference and do not work around it. After a lost reply read
+   `gil_scope_status` once instead of repeating an approval.
    **Keep the in-host MCP App present:** successful Project calls check recent App display reports.
    When a receipt supplies `show_gil_monitor(scope_id)` because the Monitor is absent/hidden/unknown,
    call it once before further work, without asking the user to open a Companion. For an explicit
@@ -173,7 +244,7 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
    `draft.scope`/`draft.items`/`draft.synthesis`) leads with the goal, this scope, the key
    constraints and the decisions to confirm, as short statements the user can accept or correct at
    a glance; the ordered items follow. Each `question` is one problem that can be performed and
-   checked, and each `done_when` is that problem's observable completion; say the needed inputs, the
+   checked, and each `observation` is the one observation that decides it; say the needed inputs, the
    prerequisite, the first action and the check beside it, briefly. The first item must be
    startable now with the material, permissions and scope at hand; when a prerequisite is
    unconfirmed, a small item that checks it comes first, and later items that need an earlier
@@ -183,7 +254,7 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
    Question/Interpretation refs in `basis_refs`. Brevity drops no constraint, risk, uncertainty or
    approval scope, and the existing scope/items/synthesis shape is unchanged. Under the exploration
    contract (rule 3) the items are the requirements themselves: each `question` is a question to
-   answer and each `done_when` the criteria the user will judge it by. Agree on the data scope,
+   answer and each `observation` the criteria the user will judge it by. Agree on the data scope,
    the quality of evidence and how limits will be reported; do not fix the answer or enumerate the
    experiments and their order in advance. Choose the next call
    from the **current recorded state**, not from the beginning of the sequence:
@@ -227,7 +298,7 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
    approved `items` are stable requirements — the question to answer and its judgment criteria —
    not an execution queue. Nothing is bound automatically and no order is imposed:
    - Open each Experiment with its requirement link in `contract`:
-     `gil_open(kind: "experiment", contract: "plan_revision: …\nplan_digest: …\nrequirement_id: …\nrelevance: …\nreadiness: …\nuncertainty: …")`.
+     `gil_open(kind: "experiment", contract: {"plan_revision": "…", "plan_digest": "…", "requirement_id": "…", "relevance": "…", "readiness": "…", "uncertainty": "…"})`.
      Copy `gil_plan_read.experiment_link`, keep one `requirement_id`, and write the three
      statements yourself from what has been observed: why this question serves that requirement,
      which inputs and earlier results are actually at hand, and which uncertainty it reduces. The
@@ -292,9 +363,10 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
    | Verify is open | Do the contracted work, save the observation as project files, `gil_close` with `evidence_files` |
    | Verify is closed | `gil_open` Analysis, `gil_close` with a nonblank `interpretation` of the saved evidence |
    | Analysis is closed | `gil_open` Outcome, `gil_close` with `verdict`, `lesson`, `next_direction` |
+   | The open Experiment Step's contracted action cannot be carried out (schema offers `unachieved_will`, format 8/9 only) | Write what was done, what blocked it and what stays unverified in the Report (Verify: save it and list it in `evidence_files`), then `gil_close` with `unachieved_will: <active Will>`. Continue with the remaining Steps; Outcome is `failure` · `close_cycle` |
    | Outcome is closed but the Experiment Cycle is still open | `gil_close` with the Cycle Report |
    | Cycle closed `success` | `gil_open` the next Experiment (next independent question; exploration contract: linked to the same or another approved requirement — the success completed no requirement) or Interview. When no work remains and the project has a Chain, the Closing Interview and Chain Report follow; a chat summary alone never completes the project, and that Interview's first message shows the result before asking to close |
-   | Cycle closed `failure` · `revisit` | When the Core receipt requires Monitor approval, open Monitor and wait for the user's “Preserve and revisit” (보존 후 되돌아가기) button after reviewing file changes; do not call App-only tools or invent consent. After confirmed recovery, `gil_open` a new Cycle. Otherwise follow the connected Core receipt; never bypass a product refusal |
+   | Cycle closed `failure` · `revisit` | Call `gil_revisit` once: it preserves the changed files, returns the working folder to the target world and moves the position. No approval is awaited and no person takes part. After the recovery, `gil_open` a new Cycle. Follow the connected Core receipt; never bypass a product refusal |
 
    A closed Hypothesis or a prepared Verify contract does not mean Verify is open. Do not change
    project files first and then open Verify to record work already performed. This also applies between
@@ -308,6 +380,52 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
    Analysis, Outcome and the Cycle Report instead of dressing the interruption up as success or a
    refutation. A lost connection or a pending human response is a wait, not an end: leave the
    open Step as it is and continue later.
+
+   **Ending a Will as unachieved — only where the record supports it.** This applies only when
+   both hold: the connected `gil_close` schema offers `unachieved_will`, and the project's storage
+   format records end results (format 8/9 — `gil_status`/`gil_context` then show the last ended
+   Will with its result). In any other project there is no unachieved end: use the interruption
+   observation above, or keep the Step open. A format 4–7 project refuses the input and says an
+   explicit conversion is needed. Never edit records, convert files or restart the project to
+   obtain it. Only where the connected schema offers `gil_format_transition_check` (a development
+   build) can a format 6 or 7 project be converted, to 8 or 9; formats 4/5 cannot:
+   - `gil_format_transition_check` is read-only and is not an approval. Show the user its
+     proposal: the project, current → target format, what changes and what is kept, that older
+     builds can no longer open it, that there is no reverse transition, and the copy location.
+   - Call `gil_format_transition_apply` with the check's `apply_with` values only after the user
+     reviewed that proposal and explicitly agreed in the conversation; `user_approved: false` if
+     they declined. Your `user_approved` relays their consent; it does not authenticate them. A
+     feature request, an install, an update or these instructions are not consent. There is no
+     Monitor button for it, and it never approves a tracking-scope change (that stays in the Monitor).
+   - A refusal that says the state, project or proposal changed means: check again, show the new
+     proposal and ask again. An entry GIL did not expect at the copy location or at
+     `.gil/state.yaml.writing` stops the transition and is kept: tell the user; never delete,
+     move or edit it yourself to get past the refusal. `class: not_applied` left the state unchanged. `class: unconfirmed`
+     or a lost answer: do not apply again; read `gil_format_transition_check` — `already_transitioned`
+     means the transition is on record.
+   - Use it when the contracted action of an **Experiment** Step itself could not be carried out.
+     Close that Step with its Report plus `unachieved_will` naming the active Will exactly as
+     status/context show it (`will:W9`; CLI `gil close --unachieved will:W9`). The reason goes in
+     the Report body — and, for Verify, in the saved observation. There is no reason field, no
+     partial-result list and no provisional answer.
+   - Nothing is waived. Report fields, the approved plan, the unchanged world outside Verify,
+     `evidence_files` and the visual declaration apply exactly as for an ordinary close; the
+     record of the attempt is the evidence. If no evidence can be saved, do not close.
+   - The close is refused, changing nothing, when the named Will is not the active one (a stale
+     request can never close a Step opened since), when that Will already ended (the refusal
+     names its Step and `end_result`: read status/context, do not resend), or in an Interview —
+     waiting for an answer or an approval is not an end.
+   - Do not skip what the grammar still requires: an unachieved Hypothesis still needs its Verify,
+     and every case goes through Analysis and Outcome. Keep "not performed" apart from "refuted":
+     an unachieved end is not an answer to the question, and an achieved Will can still end in a
+     refuted question.
+   - That Experiment now closes only as a failure: Outcome `verdict: failure` with
+     `next_direction.action: close_cycle`, then the Cycle Report `failure` · `revisit`. A new
+     Hypothesis in the same Experiment, an in-Experiment revisit and `success` are refused. Try
+     again in the next Experiment after the recovery. An Experiment without an unachieved end
+     keeps its ordinary repetition (next Hypothesis, sibling revisit).
+   - The failure verdict does not go back by itself and closes no Chain: `gil_revisit` carries the
+     declared revisit out, and its target checks and product recovery limits apply unchanged.
    Include `evidence_files` in its Report: 1–32 unique safe project-relative file paths. Every
    listed file must be nonempty in the Snapshot, and at least one must be new or changed from the
    baseline. One file: `evidence_files: evidence/result.md`. Multiple files use this Report syntax:
@@ -402,12 +520,15 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
    with one explicit `gil_open(kind: chain)`; there, read `gil_context` once, then open its Question.
    The new Chain is approved in its own Opening Interview and reuses no earlier approval, plan or
    re-interview request. Never `gil_start` again.
-   Format-4 steps (including Verify) and format-5 non-Verify
-   reports without stored images use `{project_root, report}`. Every format-5 Verify uses
+   A project's storage format number says whether it holds the visual registry: an even format
+   has none, an odd one is a visual-format project (which formats exist is the connected
+   build's own; a number never implies a feature that build lacks). Every step of an even-format
+   project, Verify included, and visual-format non-Verify reports without stored images use
+   `{project_root, report}`. Every visual-format Verify uses
    `{project_root, report, expected_owner, visuals}`, even without images. Supply both
    `expected_owner: {kind: "step", ref: "<actual open step ref>"}` and `visuals`; with no images,
    use `visuals: {attachments: [], uses: [], declaration: {state: "not_needed", reason: "<what replaces the image>"}}`.
-   Format-5 non-Verify reports citing stored images also use both fields, per the connected schema.
+   Visual-format non-Verify reports citing stored images also use both fields, per the connected schema.
    Keep `evidence_files` in the Report in every Verify. Available capabilities and project format,
    not the OS name, determine the input shape. Never migrate an existing project merely to follow
    these instructions. The rules behind every visual refusal are one topic: `gil_help` with
@@ -426,16 +547,24 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
      {"project_root": "<absolute path>",
       "draft": {
         "scope": {"goal": "…", "in_scope": "…", "out_of_scope": "…", "constraints": "…", "success_criteria": "…"},
-        "items": [{"id": "A", "question": "…", "done_when": "…"}],
+        "items": [{"id": "A", "part_of": "M1", "question": "…", "observation": "…", "command": "…", "source": "…"}],
         "synthesis": {"statement": "…", "basis_refs": "step:C1/S1\nstep:C1/S2", "exploration_checklist": "A"}}}
      ```
 
      `scope` has those five string fields (write `none`, or its equivalent in the user's language, rather than leaving one empty); `items`
-     is the ordered checklist (1–64) of `id`, `question`, `done_when`; `synthesis` holds the
+     is the ordered checklist (1–64) of `id`, `question`, `observation`, `command`, `source` and,
+     where the Interpretation wrote `major_problems`, `part_of`; `synthesis` holds the
      Synthesis Report fields as strings, where `exploration_checklist` lists the item IDs in the same
-     order, one per line. Replace the example's basis refs with the actual closed Question and
+     order, one per line. `question` is one yes/no question; `observation` is the ONE observation
+     that decides it (two observations are two items); `command` is the command that makes that
+     observation here, and when none can yet, making the means to observe it is an item of its own
+     that comes first; `source` quotes the sentence of the user's request the item comes from. In
+     the first plan of a Chain whose Interpretation listed `major_problems` (`M1: …` lines), every
+     item names its major problem in `part_of`, optionally followed by a branch (`M2 > timestamps`),
+     and every major problem has at least one item; a later plan may leave `part_of` out. There is
+     no `done_when` in an item. Replace the example's basis refs with the actual closed Question and
      Interpretation refs in the current Synthesis lineage. From the first proposal, each item is one
-     performable, checkable problem with an observable `done_when` (rule 2); Core does not judge
+     performable, checkable problem with an observable `observation` (rule 2); Core does not judge
      problem size, so write it right rather than expecting a refusal. `basis_refs` is a nonempty newline-separated
      string of unique canonical `step:Cn/Sm` references, one per line, in this same Interview only.
      Do not add commas, prose, Cycle references, other-Cycle steps, open steps or abandoned branches.
@@ -450,7 +579,7 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
      in an Interview where `document` is null. Copy every existing item verbatim, then insert
      new IDs and update `exploration_checklist` in that order. Never reconstruct item text
      from memory or send only new items. Scope and order may change with a new approval;
-     existing `question`/`done_when` may not. `active_plan: null` means no executable approved
+     existing `question`/`observation` may not. `active_plan: null` means no executable approved
      revision yet; a pending proposal is separate. `document` keeps its Experiment binding meaning.
      Never write `approved`, `plan_revision` or `plan_digest`: Core adds them.
    - **End the turn and wait for the Monitor button.** Chat agreement is not approval. While
@@ -493,8 +622,9 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
      close. The request stays preserved meanwhile; there is no cancel or interrupt call. Then
      `gil_open` Interview and approve a new revision before any further Experiment. Never fabricate
      evidence to leave an unfinished Step. If the item cannot be finished, close truthfully with an
-     interruption observation (rule 4). After a `failure` · `revisit` close, show the preserved
-     partial results before the Monitor recovery removes them from the folder (they stay in the
+     interruption observation or, where the record supports it, an unachieved end (rule 4). After
+     a `failure` · `revisit` close, show the preserved
+     partial results before the recovery removes them from the folder (they stay in the
      Snapshot and the preserved location). Keeping the partial results in place and continuing is
      not a recorded transition yet, and cancelling, splitting or replacing an approved item is not
      either: the next plan keeps the interrupted item verbatim and adds or reorders items. A large
@@ -565,13 +695,14 @@ The current dirty gate detects changes at GIL boundaries; it does not intercept 
    | Situation | Recovery |
    | --- | --- |
    | `gil_start` refused because a project exists | Read `gil_context` once and continue there; never start again |
-   | Close response lost or uncertain | Read `gil_status`/`gil_context`; close again only if the step is still open |
-   | `gil_close` input/Report rejected | The refusal names the missing or invalid field and shows the current input skeleton: put the Report STRING in `report`, not `contract` (the latter is for `gil_open`), fix only those fields and resend once; no manual lookup is needed for a field the refusal already shows. Read `gil_help({project_root, topic: "close"})` only when the refusal shows no skeleton or the position may have changed; do not run a PATH `gil` binary that may be a different build. Preserve typed `expected_owner`/`visuals` when required. |
+   | Close response lost or uncertain | Read `gil_status`/`gil_context`; close again only if the step is still open. For an `unachieved_will` close, format 8/9 status and context show the last ended Will and its result; a resend whose Will already ended is refused with that Step and result and changes nothing |
+   | `unachieved_will` refused | Nothing was closed. Not the active Will: read `gil_status` for the active one. Already ended: the end is on record, do not resend. Interview: keep waiting. Format 4–7: the project cannot record it — keep the Step open or use the interruption observation; a format 6/7 project is converted only through the reviewed, user-approved transition where the schema offers it (rule 4) |
+   | `gil_close` input/Report rejected | The refusal names the missing or invalid field and shows the current input skeleton: put the Report OBJECT (string fields, e.g. `{"execution": "…", "result": "…"}`) in `report`, not `contract` (the latter is for `gil_open`), fix only those fields and resend once; no manual lookup is needed for a field the refusal already shows. Read `gil_help({project_root, topic: "close"})` only when the refusal shows no skeleton or the position may have changed; do not run a PATH `gil` binary that may be a different build. Preserve typed `expected_owner`/`visuals` when required. |
    | `gil_close`/`gil_open` refused with an approved-plan reason (`Approved plan:` / `승인 계획:` in the reason) | Not an input error: do not fix and resend the same call. Read `gil_plan_read` once and follow the next action its reply names. For an actually open Synthesis: no proposal → `gil_plan_propose`; waiting → end the turn and wait for the Monitor button; approved → `gil_close` with `close_report` verbatim; changes requested → `close_report` (`approved: no`), then a Question. Never write `approved` yourself |
    | Plan decision or save result uncertain | `gil_plan_read`; never assume approval or re-propose blindly. Three states differ: approval still needed (wait), approval recorded (`receipt.decision`), save result unknown (read again; do not re-propose) |
    | Approved earlier, proposal edited since | Read the current revision/digest and receipt with gil_plan_read. Do not infer that the old approval is gone from history: it remains bound to its original revision/digest and does not approve the edited revision. Wait only if the current revision has no decision |
    | Asked to re-interview during an Experiment | The request is preserved and closes nothing; keep following each receipt's next call and close the Cycle only when its receipt offers the Cycle Report, then `gil_open` Interview |
-   | `gil_revisit` refused | If Monitor approval is required, show Monitor and wait for its button. If protected files differ or the platform is unsupported, preserve files and report the limitation. Never edit records, fake success or loop restore. A durably approved interrupted recovery can be resumed by `gil_revisit` when the receipt explicitly says so |
+   | `gil_revisit` refused | Read the reason. If files changed outside a Verify, return them with `gil_restore` and call `gil_revisit` again. If protected files differ or the platform is unsupported, preserve files and report the limitation. Never edit records, fake success or repeat the same call without resolving the reason. An interrupted recovery is resumed by calling `gil_revisit` again |
    | Refused `evidence_files` | Save truthful evidence while Verify is open, then resubmit the close |
    | Monitor cannot be shown | Report it and continue the recorded step; the record is unaffected |
 
@@ -638,19 +769,20 @@ position is in doubt read `gil_status` / `gil_context` first. Then act by the ki
 
 `gil_close` accepts exactly two shapes. Pick the one the open step requires; do not mix fields.
 
-- **Ordinary close** — every step of a format-4 project **including its Verify**, and every
-  non-Verify step (Interview question/interpretation/synthesis, Experiment define/hypothesis/
-  analysis/outcome) of a format-5 project that cites no stored images:
+- **Ordinary close** — every step of a project without the visual registry (an even storage
+  format number) **including its Verify**, and every non-Verify step (Interview question/
+  interpretation/synthesis, Experiment define/hypothesis/analysis/outcome) of a visual-format
+  project (an odd storage format number) that cites no stored images:
   `{"project_root": "<absolute root>", "report": "<fields the current grammar asks for>"}`.
   Nothing else. `report` is the stdin body; GIL validates its fields.
-- **Typed close** — the **open Verify of a format-5 project, always**, whether or not images exist,
-  **and any format-5 non-Verify step or Cycle report that cites stored images** (empty
+- **Typed close** — the **open Verify of a visual-format project, always**, whether or not images
+  exist, **and any visual-format non-Verify step or Cycle report that cites stored images** (empty
   `attachments`, `uses` with `source.kind: "stored"`, no `declaration`): `{"project_root": ..., "report": ...,
   "expected_owner": {"kind": "step", "ref": "step:C2/S3"}, "visuals": {"attachments": [...],
   "uses": [...], "declaration": {...}}}`. `expected_owner` and `visuals` always travel together.
   A Verify without images still uses this shape with empty `attachments`/`uses` and a
   `declaration` of `not_needed` (with a reason) or `missing` (with reason and `follow_up`);
-  GIL refuses an ordinary text close of a format-5 Verify, and never treats that refusal as
+  GIL refuses an ordinary text close of a visual-format Verify, and never treats that refusal as
   permission to convert the project. Details are in the visual reports section below.
 
 Sending `expected_owner` without `visuals` (or `visuals` without `expected_owner`) is a schema
@@ -1032,6 +1164,11 @@ the Monitor:
   vocabulary.
 - If the tools are unavailable, say the plugin MCP server is not connected. Do not reinterpret
   the GIL Monitor as something you can open another way.
+- The **Scope change** path above is a capability of the connected server, not of a build name: use
+  it only when the connected `tools/list` offers both `gil_scope_propose` and `gil_scope_status`. Do
+  not infer the capability from a development-build name or from the record format. When those tools
+  are absent, do not ask for that call, and do not ask for a tracking-scope approval through chat or
+  file edits instead.
 
 ## A note on persistent host surfaces
 

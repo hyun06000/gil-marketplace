@@ -1,4 +1,4 @@
-# GIL 0.2.1-preview.32 — unsigned opt-in preview candidate
+# GIL 0.2.1-preview.33 — unsigned opt-in preview candidate
 
 macOS Apple Silicon only, for Codex and Claude Code (Claude Desktop). Not a stable release; not yet published.
 No Apple Developer ID signature or notarization is provided. Ad-hoc code signing may be present.
@@ -19,4 +19,5 @@ Use a NEW EMPTY TEST PROJECT. Existing Chains are NOT automatically converted.
 Older approved-plan runtimes REFUSE exploration-marked records, even within format 7.
 Downgrading the Plugin does not downgrade records; keep the exploration runtime for these test projects.
 No automatic requirement completion or provisional-answer store. Human closing approval remains required.
-Closed failure revisit requires the Monitor preservation-and-recovery button; general restore and Step revisit remain blocked.
+Going back after a closed failure is declared by the model with gil_revisit and waits for no approval; the files it
+replaces are kept under .gil/revisit-preserved. General restore and Step revisit remain blocked.
