@@ -1,4 +1,4 @@
-# GIL 0.2.1-preview.33 — unsigned opt-in preview candidate
+# GIL 0.2.1-preview.34 — unsigned opt-in preview candidate
 
 macOS Apple Silicon only, for Codex and Claude Code (Claude Desktop). Not a stable release; not yet published.
 No Apple Developer ID signature or notarization is provided. Ad-hoc code signing may be present.
@@ -13,11 +13,16 @@ extracted root (.agents/plugins and .claude-plugin catalogs); each Host's on-scr
 Removing the Plugin must not remove a Project or its .gil records.
 See release.json for exact bytes and source; publication remains a separate reviewed operation.
 
-EXPERIMENTAL exploration-flow + visual-authoring + product-safety; action surface 2, storage formats 4..7.
+EXPERIMENTAL exploration-flow + world-cycles + visual-authoring + product-safety; action surface 2, storage formats 4..7.
 New Chains use stable approved requirements with multiple small Experiments and original-record reads.
 Use a NEW EMPTY TEST PROJECT. Existing Chains are NOT automatically converted.
 Older approved-plan runtimes REFUSE exploration-marked records, even within format 7.
 Downgrading the Plugin does not downgrade records; keep the exploration runtime for these test projects.
+Older previews may refuse records that carried a failure forward or began with a Survey.
 No automatic requirement completion or provisional-answer store. Human closing approval remains required.
 Going back after a closed failure is declared by the model with gil_revisit and waits for no approval; the files it
-replaces are kept under .gil/revisit-preserved. General restore and Step revisit remain blocked.
+replaces are kept under .gil/revisit-preserved. After a failed Step-level Outcome the model may instead keep the
+world and open a new Hypothesis on it (carry_forward); Cycle and Chain going back are unchanged.
+General restore and Step revisit remain blocked.
+Survey add-on: only when the user asks, a new project begins with a Survey and an Explore of the given data and
+code before the Interview (gil_start begin_with: survey). Without it a new project starts as before.

@@ -2,15 +2,15 @@
   "schema": 1,
   "channel": "preview_unsigned",
   "publishable": false,
-  "version": "0.2.1-preview.33",
+  "version": "0.2.1-preview.34",
   "profile": "exploration-flow",
   "source": {
-    "head": "a92ecceb727628f9e4927dd2d49cb38ce3104eb7",
+    "head": "cca60f41112d44a0cf8cf43918bca19b9a518ef5",
     "dirty": false,
-    "files": 1282,
-    "snapshot_sha256": "73003008ddee93d0b2a36abfc1f8de3666940abf6132eaefba4558d63ef69fc5"
+    "files": 1294,
+    "snapshot_sha256": "734ae9a8cbbd96e7353bef6e1d795ff9603de2ab4c90a7ccec297bef33747a82"
   },
-  "archive_sha256": "c3d5cf906b3a7d0ddaeb8383710c01cae8f70a926da8be1bfab045e5f3e69ee6",
+  "archive_sha256": "297529a2bc854d0bb36863355084e9e91bfbfa74b5888030c5c52e23381c5c0b",
   "trust": {
     "developer_id": "not_provided",
     "notarization": "not_performed",
@@ -22,8 +22,8 @@
   "roundtrip": "passed",
   "smoke": {
     "passed": true,
-    "first_process_ms": 9,
-    "initialize_ms": 12,
+    "first_process_ms": 25,
+    "initialize_ms": 7,
     "deadline_ms": 30000,
     "exploration": {
       "new_chain_contract": "exploration",
@@ -31,11 +31,11 @@
       "downgrade": "older approved-plan runtimes refuse exploration records"
     },
     "tools": 34,
-    "ui_sha256": "4dd882252d3ae9dc4bb12d492754806861efa99041367294ccb5c57de6b66a0f",
+    "ui_sha256": "7ad9dea43fe54a87ed9461e170264f1089004d95b75c313644335cbe4196a204",
     "core": {
       "schema_version": 1,
       "product": "gil_core",
-      "core_version": "0.2.1-preview.33",
+      "core_version": "0.2.1-preview.34",
       "protocol": {
         "min": 1,
         "max": 1
