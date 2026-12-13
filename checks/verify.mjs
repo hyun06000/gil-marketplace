@@ -11,16 +11,16 @@ const core = `${prefix}/core/darwin-arm64/gil`;
 const manifest = `${prefix}/.codex-plugin/plugin.json`;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export const pins = Object.freeze({
-  "version": "0.2.1-preview.33",
-  "receipt": "c96a78fdc32eb559e6fb5e83c86d46ff2ab98bf0fe8cd1287fde1eb8bd409e57",
-  "source": "a92ecceb727628f9e4927dd2d49cb38ce3104eb7",
-  "snapshot": "73003008ddee93d0b2a36abfc1f8de3666940abf6132eaefba4558d63ef69fc5",
-  "archive": "c3d5cf906b3a7d0ddaeb8383710c01cae8f70a926da8be1bfab045e5f3e69ee6",
-  "core": "fd426046a358a3055ac052ac4a99236a1e31509fb3dc2f2ea1b3bb73a6ecd731",
-  "ui": "4dd882252d3ae9dc4bb12d492754806861efa99041367294ccb5c57de6b66a0f",
+  "version": "0.2.1-preview.34",
+  "receipt": "e140f6ba039b7658e5cd962f6b3a7bec1c55519f02f91a991107ee75c25c243b",
+  "source": "cca60f41112d44a0cf8cf43918bca19b9a518ef5",
+  "snapshot": "734ae9a8cbbd96e7353bef6e1d795ff9603de2ab4c90a7ccec297bef33747a82",
+  "archive": "297529a2bc854d0bb36863355084e9e91bfbfa74b5888030c5c52e23381c5c0b",
+  "core": "154734e6342d6c4e10b93660284821627866393b7cc647e8e54dcbc8ae933d4b",
+  "ui": "7ad9dea43fe54a87ed9461e170264f1089004d95b75c313644335cbe4196a204",
   "profile": "exploration-flow",
   "tools": 34,
-  "source_files": 1282,
+  "source_files": 1294,
   "migration": "requires_review",
   "binary_origin": "preserved_from_verified_development_tree; CI provenance review still required"
 });
