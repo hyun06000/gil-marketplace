@@ -11,16 +11,16 @@ const core = `${prefix}/core/darwin-arm64/gil`;
 const manifest = `${prefix}/.codex-plugin/plugin.json`;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export const pins = Object.freeze({
-  "version": "0.2.1-preview.34",
-  "receipt": "e140f6ba039b7658e5cd962f6b3a7bec1c55519f02f91a991107ee75c25c243b",
-  "source": "cca60f41112d44a0cf8cf43918bca19b9a518ef5",
-  "snapshot": "734ae9a8cbbd96e7353bef6e1d795ff9603de2ab4c90a7ccec297bef33747a82",
-  "archive": "297529a2bc854d0bb36863355084e9e91bfbfa74b5888030c5c52e23381c5c0b",
-  "core": "154734e6342d6c4e10b93660284821627866393b7cc647e8e54dcbc8ae933d4b",
-  "ui": "7ad9dea43fe54a87ed9461e170264f1089004d95b75c313644335cbe4196a204",
+  "version": "0.2.1-preview.35",
+  "receipt": "e3d80b3c178fd7320c9fd5449428e34ca4a2acb694c798baaab14d318189495a",
+  "source": "9c1149eed467b9791a3e8a6f26d34bceb3950f83",
+  "snapshot": "bdf9a2867a666f600200a8a6b5d4f98d7e9c05bd004018ac3b9f548be8c95437",
+  "archive": "7bac0237704ec396588ebf48984ac398910d639a0099b8ad74e514231d33e403",
+  "core": "033a0cdc729c56a3ebe17f37433e8723d847562e71c613f88945b485ce63a5b0",
+  "ui": "238c7c57c7f07d55aed4149494374ddff99b28cf3b1b1cb42a1b69db3e1e11c3",
   "profile": "exploration-flow",
-  "tools": 34,
-  "source_files": 1294,
+  "tools": 36,
+  "source_files": 1320,
   "migration": "requires_review",
   "binary_origin": "preserved_from_verified_development_tree; CI provenance review still required"
 });
@@ -37,10 +37,10 @@ export const files = [...payload, 'release.json', 'README.md', 'AGENTS.md',
 const trust = {developer_id: 'not_provided', notarization: 'not_performed',
   clean_machine_install: 'deferred_not_passed', automatic_update: 'not_authorized',
   os_security_override: 'prohibited', publication: 'requires_separate_approval'};
-// Explicit exploration-flow + visual-authoring test contract; new projects use format 7.
+// Explicit exploration-flow + visual-authoring test contract; new Self projects use format 13.
 // Existing projects are not migrated. Downgrading a Plugin never converts records.
 const compatibility = {protocol: {min: 1, max: 1}, action_surface: {min: 2, max: 2},
-  storage_format: {min: 4, max: 7}, monitor_view_schema: {min: 1, max: 1}, node_detail_schema: {min: 1, max: 1}};
+  storage_format: {min: 4, max: 13}, monitor_view_schema: {min: 1, max: 1}, node_detail_schema: {min: 1, max: 1}};
 
 export async function verify(at = root) {
   const found = [];
