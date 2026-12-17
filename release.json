@@ -14,7 +14,7 @@
     },
     "storage_format": {
       "min": 4,
-      "max": 7
+      "max": 13
     },
     "monitor_view_schema": {
       "min": 1,
@@ -28,12 +28,12 @@
   "migration": "requires_review",
   "platform": "darwin-arm64",
   "plugin": "gil-companion-prototype",
-  "version": "0.2.1-preview.34",
+  "version": "0.2.1-preview.35",
   "source": {
-    "head": "cca60f41112d44a0cf8cf43918bca19b9a518ef5",
+    "head": "9c1149eed467b9791a3e8a6f26d34bceb3950f83",
     "dirty": false,
-    "files": 1294,
-    "snapshot_sha256": "734ae9a8cbbd96e7353bef6e1d795ff9603de2ab4c90a7ccec297bef33747a82"
+    "files": 1320,
+    "snapshot_sha256": "bdf9a2867a666f600200a8a6b5d4f98d7e9c05bd004018ac3b9f548be8c95437"
   },
   "binary_origin": "preserved_from_verified_development_tree; CI provenance review still required",
   "trust": {
@@ -61,19 +61,19 @@
       "path": "plugins/gil-companion-prototype/.claude-plugin/plugin.json",
       "bytes": 519,
       "mode": 420,
-      "sha256": "33ef7821069dbecdd908204c84b83a1bd7346a198d3f196e4c160f338234bbe9"
+      "sha256": "9a0e8ff46a27f775a922695c2ea9b751d6dd905abb3bb0382ab0696b08eb3d52"
     },
     {
       "path": "plugins/gil-companion-prototype/.codex-plugin/plugin.json",
       "bytes": 1078,
       "mode": 420,
-      "sha256": "c2c681da6aaeafe564d6ef0bf5377cb28cb2c6a7c4caf0889d92be6ecb703453"
+      "sha256": "e16c7ca716b1c8fbe033e5e1285ade479035611e329a5298f5aeebe3020e8fac"
     },
     {
       "path": "plugins/gil-companion-prototype/core/darwin-arm64/gil",
-      "bytes": 13330464,
+      "bytes": 15080000,
       "mode": 493,
-      "sha256": "154734e6342d6c4e10b93660284821627866393b7cc647e8e54dcbc8ae933d4b"
+      "sha256": "033a0cdc729c56a3ebe17f37433e8723d847562e71c613f88945b485ce63a5b0"
     },
     {
       "path": "plugins/gil-companion-prototype/LICENSE",
@@ -89,15 +89,15 @@
     },
     {
       "path": "plugins/gil-companion-prototype/skills/gil-companion/SKILL.md",
-      "bytes": 104912,
+      "bytes": 106193,
       "mode": 420,
-      "sha256": "e0877503c545f801a0bca725dc50235d517a0b943bfdebafcee56e31a338a19b"
+      "sha256": "198dd837f47040ec201ce02ce5c746338e97d07cca3dc1911a7373f98fc8a4b1"
     },
     {
       "path": "plugins/gil-companion-prototype/THIRD-PARTY-NOTICES.json",
       "bytes": 61785,
       "mode": 420,
-      "sha256": "1c6375eed51792297de2e1cdbc8abe4a3dd706838dd74bd153b35cb62a3cd502"
+      "sha256": "b0ebf1715607d4ce016fb6956d83fd07ac3cfbe8b9168516b548e90c0501d3e1"
     },
     {
       "path": "plugins/gil-companion-prototype/THIRD-PARTY-NOTICES.txt",
@@ -107,9 +107,9 @@
     },
     {
       "path": "PREVIEW.md",
-      "bytes": 2489,
+      "bytes": 2604,
       "mode": 420,
-      "sha256": "e6fa6c2209c0f38054a54358014fab2c5e1198eeb93c4a578b49ff9cbc32f8b0"
+      "sha256": "6e97b1e17b36ff283c56ce6e6df628fbb19acf33457dd6c87cb69835c019915a"
     }
   ]
 }

@@ -2,12 +2,12 @@
   "schema": 1,
   "plugin": "gil-companion-prototype",
   "platform": "darwin-arm64",
-  "version": "0.2.1-preview.34",
-  "source_commit": "cca60f41112d44a0cf8cf43918bca19b9a518ef5",
-  "source_snapshot_sha256": "734ae9a8cbbd96e7353bef6e1d795ff9603de2ab4c90a7ccec297bef33747a82",
-  "archive_sha256": "297529a2bc854d0bb36863355084e9e91bfbfa74b5888030c5c52e23381c5c0b",
-  "core_sha256": "154734e6342d6c4e10b93660284821627866393b7cc647e8e54dcbc8ae933d4b",
-  "ui_sha256": "7ad9dea43fe54a87ed9461e170264f1089004d95b75c313644335cbe4196a204",
+  "version": "0.2.1-preview.35",
+  "source_commit": "9c1149eed467b9791a3e8a6f26d34bceb3950f83",
+  "source_snapshot_sha256": "bdf9a2867a666f600200a8a6b5d4f98d7e9c05bd004018ac3b9f548be8c95437",
+  "archive_sha256": "7bac0237704ec396588ebf48984ac398910d639a0099b8ad74e514231d33e403",
+  "core_sha256": "033a0cdc729c56a3ebe17f37433e8723d847562e71c613f88945b485ce63a5b0",
+  "ui_sha256": "238c7c57c7f07d55aed4149494374ddff99b28cf3b1b1cb42a1b69db3e1e11c3",
   "compatibility": {
     "protocol": {
       "min": 1,
@@ -19,7 +19,7 @@
     },
     "storage_format": {
       "min": 4,
-      "max": 7
+      "max": 13
     },
     "monitor_view_schema": {
       "min": 1,

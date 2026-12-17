@@ -1,4 +1,4 @@
-# GIL 0.2.1-preview.34 — unsigned opt-in preview candidate
+# GIL 0.2.1-preview.35 — unsigned opt-in preview candidate
 
 macOS Apple Silicon only, for Codex and Claude Code (Claude Desktop). Not a stable release; not yet published.
 No Apple Developer ID signature or notarization is provided. Ad-hoc code signing may be present.
@@ -13,7 +13,7 @@ extracted root (.agents/plugins and .claude-plugin catalogs); each Host's on-scr
 Removing the Plugin must not remove a Project or its .gil records.
 See release.json for exact bytes and source; publication remains a separate reviewed operation.
 
-EXPERIMENTAL exploration-flow + world-cycles + visual-authoring + product-safety; action surface 2, storage formats 4..7.
+EXPERIMENTAL exploration-flow + world-cycles + visual-authoring + product-safety + self-model. Action surface 2. New image-report projects use format 13. Earlier previews cannot open these records.
 New Chains use stable approved requirements with multiple small Experiments and original-record reads.
 Use a NEW EMPTY TEST PROJECT. Existing Chains are NOT automatically converted.
 Older approved-plan runtimes REFUSE exploration-marked records, even within format 7.
@@ -24,5 +24,5 @@ Going back after a closed failure is declared by the model with gil_revisit and 
 replaces are kept under .gil/revisit-preserved. After a failed Step-level Outcome the model may instead keep the
 world and open a new Hypothesis on it (carry_forward); Cycle and Chain going back are unchanged.
 General restore and Step revisit remain blocked.
-Survey add-on: only when the user asks, a new project begins with a Survey and an Explore of the given data and
-code before the Interview (gil_start begin_with: survey). Without it a new project starts as before.
+Every new project begins with Survey and Explore before the Interview (gil_start begin_with: survey is optional).
+Self keeps project knowledge and memory. Check disputed observations against original evidence and review remaining goals before closing.
