@@ -10,7 +10,7 @@ Self carries key evidence, competing explanations and unresolved goals into the 
 
 The preview exposes 36 tools. New image-report projects use format 13. Use a new folder and keep backups. Builds without format 13 support cannot read these records. Installation does not migrate projects. Plan and closing approval stay with the user.
 
-General restore and Step revisit remain blocked. Closing still needs the user's approval. Windows is distributed separately through the Microsoft Store.
+Windows is distributed separately through the Microsoft Store.
 
 ## Install or update
 
@@ -36,12 +36,13 @@ Use [the Linux archive](https://github.com/hyun06000/gil-marketplace/releases/do
 
 ## Verification and provenance
 
-- Source [9c1149eed467b9791a3e8a6f26d34bceb3950f83](https://github.com/hyun06000/gil/commit/9c1149eed467b9791a3e8a6f26d34bceb3950f83) in [PR #378](https://github.com/hyun06000/gil/pull/378).
-- [Mac checks](https://github.com/hyun06000/gil/actions/runs/50007242389) and [Linux checks](https://github.com/hyun06000/gil/actions/runs/50007237701).
-- Source snapshot of 1320 files, `bdf9a2867a666f600200a8a6b5d4f98d7e9c05bd004018ac3b9f548be8c95437`.
-- Core `033a0cdc729c56a3ebe17f37433e8723d847562e71c613f88945b485ce63a5b0`.
+- [Source commit 460f0c8979b80cdf63de2c91d7a69c880071fe54](https://github.com/hyun06000/gil/commit/460f0c8979b80cdf63de2c91d7a69c880071fe54) built on [#382](https://github.com/hyun06000/gil/pull/382).
+- [Mac checks](https://github.com/hyun06000/gil/actions/runs/52110214132) and [Linux checks](https://github.com/hyun06000/gil/actions/runs/52110212370).
+- Source snapshot of 1322 files, `1f07621757600ec08fb25a49c7bc8b8ce6468473123c3ba65bbbc32cd4cd2aa2`.
+- Mac Core `412787b627fdc3e454e8332ccc436b2392a329d4d1eb7f2cbf9cebe95426e9cf`.
+- Linux Core `9e93cd8a64cef010f8d232b78d205fc924911ffd2bd9146245260650fb370383`.
 - Embedded Monitor `238c7c57c7f07d55aed4149494374ddff99b28cf3b1b1cb42a1b69db3e1e11c3`.
-- Receipt `e3d80b3c178fd7320c9fd5449428e34ca4a2acb694c798baaab14d318189495a`.
+- Mac receipt `1111ec24a91f30e3d4857b12e563304e7933358218a754eb6c85347ffdce02a8`.
 - Immutable [receipt](release.json) and [evidence](evidence) retain reviewed source-automation bytes and attribution.
 
 Actual installation, model behavior, visible/fullscreen Monitor and fresh-Mac acceptance remain pending user field testing. Existing user installations and settings are unchanged. The original publishable:false field records build-time authority; separate publication approval is recorded in the pull request and release.
