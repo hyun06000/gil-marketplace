@@ -95,7 +95,7 @@ test('a rewritten schema-2 receipt without the exploration-flow contract is reje
 });
 test('reviewed tree reports the pinned exploration-flow contract', async () => {
   const result = await verify();
-  assert.equal(result.version, '0.2.1-preview.35'); assert.equal(result.runtime_profile, 'exploration-flow');
+  assert.equal(result.version, '0.2.1-preview.37'); assert.equal(result.runtime_profile, 'exploration-flow');
   assert.equal(result.tools, 36); assert.equal(result.migration, 'requires_review');
 });
 
