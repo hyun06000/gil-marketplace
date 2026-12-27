@@ -28,12 +28,12 @@
   "migration": "requires_review",
   "platform": "darwin-arm64",
   "plugin": "gil-companion-prototype",
-  "version": "0.2.1-preview.35",
+  "version": "0.2.1-preview.37",
   "source": {
-    "head": "9c1149eed467b9791a3e8a6f26d34bceb3950f83",
+    "head": "460f0c8979b80cdf63de2c91d7a69c880071fe54",
     "dirty": false,
-    "files": 1320,
-    "snapshot_sha256": "bdf9a2867a666f600200a8a6b5d4f98d7e9c05bd004018ac3b9f548be8c95437"
+    "files": 1322,
+    "snapshot_sha256": "1f07621757600ec08fb25a49c7bc8b8ce6468473123c3ba65bbbc32cd4cd2aa2"
   },
   "binary_origin": "preserved_from_verified_development_tree; CI provenance review still required",
   "trust": {
@@ -61,19 +61,19 @@
       "path": "plugins/gil-companion-prototype/.claude-plugin/plugin.json",
       "bytes": 519,
       "mode": 420,
-      "sha256": "9a0e8ff46a27f775a922695c2ea9b751d6dd905abb3bb0382ab0696b08eb3d52"
+      "sha256": "dc4b8935be26a4487c8657bc05fc0778a4a02cdcbd8c8f4df3795eb6c129130e"
     },
     {
       "path": "plugins/gil-companion-prototype/.codex-plugin/plugin.json",
       "bytes": 1078,
       "mode": 420,
-      "sha256": "e16c7ca716b1c8fbe033e5e1285ade479035611e329a5298f5aeebe3020e8fac"
+      "sha256": "5e0c776d4f17abdedcaf850176fc3e365e6fe5ad0de924143afaad8c4fb4dd5c"
     },
     {
       "path": "plugins/gil-companion-prototype/core/darwin-arm64/gil",
-      "bytes": 15080000,
+      "bytes": 15307872,
       "mode": 493,
-      "sha256": "033a0cdc729c56a3ebe17f37433e8723d847562e71c613f88945b485ce63a5b0"
+      "sha256": "412787b627fdc3e454e8332ccc436b2392a329d4d1eb7f2cbf9cebe95426e9cf"
     },
     {
       "path": "plugins/gil-companion-prototype/LICENSE",
@@ -109,7 +109,7 @@
       "path": "PREVIEW.md",
       "bytes": 2604,
       "mode": 420,
-      "sha256": "6e97b1e17b36ff283c56ce6e6df628fbb19acf33457dd6c87cb69835c019915a"
+      "sha256": "d8d47881aa9a4c2a91d4858b157d05958da27ca86f218b9c75774cff75a97c15"
     }
   ]
 }

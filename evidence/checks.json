@@ -2,15 +2,15 @@
   "schema": 1,
   "channel": "preview_unsigned",
   "publishable": false,
-  "version": "0.2.1-preview.35",
+  "version": "0.2.1-preview.37",
   "profile": "exploration-flow",
   "source": {
-    "head": "9c1149eed467b9791a3e8a6f26d34bceb3950f83",
+    "head": "460f0c8979b80cdf63de2c91d7a69c880071fe54",
     "dirty": false,
-    "files": 1320,
-    "snapshot_sha256": "bdf9a2867a666f600200a8a6b5d4f98d7e9c05bd004018ac3b9f548be8c95437"
+    "files": 1322,
+    "snapshot_sha256": "1f07621757600ec08fb25a49c7bc8b8ce6468473123c3ba65bbbc32cd4cd2aa2"
   },
-  "archive_sha256": "7bac0237704ec396588ebf48984ac398910d639a0099b8ad74e514231d33e403",
+  "archive_sha256": "f5043c2c0e6e5059dca5b90abd61f62677613fa771223ec7966adad9307bb5b8",
   "trust": {
     "developer_id": "not_provided",
     "notarization": "not_performed",
@@ -22,8 +22,8 @@
   "roundtrip": "passed",
   "smoke": {
     "passed": true,
-    "first_process_ms": 15,
-    "initialize_ms": 10,
+    "first_process_ms": 7,
+    "initialize_ms": 13,
     "deadline_ms": 30000,
     "exploration": {
       "new_chain_contract": "exploration",
@@ -35,7 +35,7 @@
     "core": {
       "schema_version": 1,
       "product": "gil_core",
-      "core_version": "0.2.1-preview.35",
+      "core_version": "0.2.1-preview.37",
       "protocol": {
         "min": 1,
         "max": 1
