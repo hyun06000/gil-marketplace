@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {chmod, copyFile, mkdir, mkdtemp, readFile, rm, symlink, unlink, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
-import {files, root, verify} from './verify.mjs';
+import {files, pins, root, verify} from './verify.mjs';
 
 async function fixture(t) {
   const at = await mkdtemp(join(tmpdir(), 'gil-dist-integrity-'));
@@ -14,6 +14,16 @@ async function fixture(t) {
 }
 test('reviewed tree passes without executing the payload', async () => {
   const result = await verify(); assert.equal(result.publishable,false); assert.equal(result.payload_files,11);
+});
+test('installation and provenance references match the reviewed release', async () => {
+  const guide = await readFile(join(root, 'README.md'), 'utf8');
+  for (const key of ['version', 'source', 'archive', 'core', 'snapshot', 'ui', 'receipt']) {
+    assert.ok(guide.includes(pins[key]), key);
+  }
+  assert.ok(guide.includes(`--ref v${pins.version} `));
+  assert.ok(guide.includes(`gil ${pins.version}`));
+  assert.ok(guide.includes(`/commit/${pins.source}`));
+  assert.ok(guide.includes(`${pins.source_files} files`));
 });
 test('changed binary is rejected', async t => {
   const at = await fixture(t); await writeFile(join(at,'plugins/gil-companion-prototype/core/darwin-arm64/gil'),'changed');
